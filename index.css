@@ -246,3 +246,10 @@ main:has(.movie) {
     display: flex;
 
 }
+
+.error-catch{
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #DFDDDD;
+}

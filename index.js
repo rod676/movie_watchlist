@@ -7,11 +7,16 @@ searchBtn.addEventListener('click', searchHandler)
 function searchHandler(){
     const title =inputText.value
     fetch(`http://www.omdbapi.com/?s=${title}&apikey=66a7e2a2`)
-        .then(res => res.json())
+        .then(res => {
+            if(!res.ok){
+                throw Error("Unable to find what you're looking for. Please try another search.")
+            }
+            return res.json()
+        })
         .then(data =>{
             console.log(data)
-           data.Search.map((info)=>{
-                const {Poster,Title,imdbID} = info
+           data.Search.forEach(id => {
+                const {imdbID} = id
                 return  fetch(`http://www.omdbapi.com/?i=${imdbID}&apikey=66a7e2a2`)
                             .then(res => res.json())
                             .then(info =>{
@@ -37,9 +42,13 @@ function searchHandler(){
 
             
             
-            if(!title){
-                return movieList.innerHTML = 'movie not found'
-            }
+            
+        })
+        .catch(err => {
+            movieList.innerHTML =
+             `
+            <p class="error-catch">Unable to find what you're looking for. Please try another search.</p>
+            `
         })
 }
 
