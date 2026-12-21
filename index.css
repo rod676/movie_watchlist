@@ -48,11 +48,36 @@ nav h1 {
     line-height: 1;
 }
 
-nav h2 {
+
+#mywatchlist-btn{
+    background: none;
+    border: none;
+    color: #ffffff;
     font-size: 0.875rem;
     font-weight: 700;
     cursor: pointer;
+
 }
+#mywatchlist-btn:hover{
+    background: none;
+    font-size: 0.95rem;
+}
+
+#searchpg-btn{
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+
+}
+
+#searchpg-btn:hover{
+    background: none;
+    font-size: 0.95rem;
+}
+
 
 /* Search bar - sits half over the header edge */
 nav div {
@@ -108,6 +133,7 @@ main {
     align-items: center;
     justify-content: center;
     padding: 3rem 2.75rem;
+    margin-top: 20px;
 }
 
 /* When results exist, list starts at the top */
