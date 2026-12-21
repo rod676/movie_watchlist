@@ -3,6 +3,9 @@ const movieList = document.getElementById('movie-list')
 const inputText = document.getElementById('movie-title')
 const mywatchlistBtn = document.getElementById('mywatchlist-btn')
 const searchpgBtn = document.getElementById('searchpg-btn')
+let watchlist = JSON.parse(localStorage.getItem('watchlist')) || []
+const watchlistContainer = document.getElementById('watchlist-movies')
+const savedIds = JSON.parse(localStorage.getItem('watchlist')) || []
 
 mywatchlistBtn?.addEventListener('click', pageChangeHandler)
 searchpgBtn?.addEventListener('click', pagereturnHandler)
@@ -65,7 +68,54 @@ function pagereturnHandler() {
 }
 
 document.body.addEventListener('click', function (e) {
-    if (e.target.className === 'watchlist-btn') {
-        const idmovie = e.target.dataset.imdbid
+    if (e.target.classList.contains('watchlist-btn')) {
+        const id = e.target.dataset.imdbid
+
+        
+        if (!watchlist.includes(id)) {
+            watchlist.push(id)
+            localStorage.setItem('watchlist', JSON.stringify(watchlist))
+            e.target.textContent = 'Added'
+        }
     }
-}, false);
+})
+
+
+
+savedIds.forEach(id => {
+    fetch(`https://www.omdbapi.com/?i=${id}&apikey=66a7e2a2`)
+        .then(res => res.json())
+        .then(info => {
+            watchlistContainer.innerHTML += 
+             `<article class="movie">
+                            <img class="movie-poster" src="${info.Poster}" alt="poster of ${info.Title}">
+                            <div class="movie-info">
+                                <div class="movie-title">
+                                    <h3>${info.Title}</h3>
+                                    <span class="movie-rating">${info.imdbRating}</span>
+                                </div>
+                                <div class="movie-meta">
+                                    <p>${info.Runtime}</p>
+                                    <p>${info.Genre}</p>
+                                    <button class="remove-btn" data-imdbid="${info.imdbID}">remove</button>
+                                </div>
+                                <p class="movie-plot">${info.Plot}</p>
+                            </div>
+                        </article>
+                        `
+        })
+})
+
+document.body.addEventListener('click', function (e) {
+    if (e.target.classList.contains('remove-btn')) {
+        const id = e.target.dataset.imdbid
+        
+        if (watchlist.includes(id)) {
+            watchlist = watchlist.filter(item => item !== id)
+            localStorage.setItem('watchlist', JSON.stringify(watchlist))
+            e.target.textContent = 'Removed'
+            window.location.reload()
+        }
+        
+    }
+})
