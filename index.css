@@ -213,7 +213,7 @@ main:has(.movie) {
     color: #111827;
 }
 
-.watchlist-btn {
+.watchlist-btn, .addMovie-btn {
     display: flex;
     align-items: center;
     gap: 0.35rem;
@@ -224,7 +224,7 @@ main:has(.movie) {
     cursor: pointer;
 }
 
-.watchlist-btn::before {
+.watchlist-btn::before, .addMovie-btn::before{
     content: '+';
     display: grid;
     place-items: center;
@@ -238,7 +238,7 @@ main:has(.movie) {
     line-height: 1;
 }
 
-.watchlist-btn:hover {
+.watchlist-btn:hover,  .addMovie-btn:hover {
     opacity: 0.7;
 }
 
@@ -307,4 +307,8 @@ main:has(.movie) {
 
 .remove-btn:hover {
     opacity: 0.7;
+}
+
+.addMovie-btn{
+    text-decoration: none;
 }
